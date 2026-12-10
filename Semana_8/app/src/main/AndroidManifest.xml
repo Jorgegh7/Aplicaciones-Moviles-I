@@ -1,0 +1,76 @@
+<?xml version="1.0" encoding="utf-8"?>
+<manifest xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:tools="http://schemas.android.com/tools">
+    <uses-permission android:name="android.permission.POST_NOTIFICATIONS" />
+    <uses-permission android:name="android.permission.FOREGROUND_SERVICE" />
+    <uses-permission android:name="android.permission.FOREGROUND_SERVICE_DATA_SYNC" />
+    <uses-permission android:name="android.permission.ACCESS_NETWORK_STATE" />
+    <permission
+        android:name="com.duoc.pizzeriaapp.permission.LEER_PEDIDOS"
+        android:protectionLevel="dangerous" />
+
+    <application
+        android:allowBackup="true"
+        android:dataExtractionRules="@xml/data_extraction_rules"
+        android:fullBackupContent="@xml/backup_rules"
+        android:icon="@mipmap/ic_launcher"
+        android:label="@string/app_name"
+        android:roundIcon="@mipmap/ic_launcher_round"
+        android:supportsRtl="true"
+        android:theme="@style/Theme.PizzeriaApp">
+        <activity
+            android:name=".MainActivity"
+            android:exported="true"
+            android:label="@string/app_name"
+            android:theme="@style/Theme.PizzeriaApp"
+            android:windowSoftInputMode="adjustResize">
+            <intent-filter>
+                <action android:name="android.intent.action.MAIN" />
+
+                <category android:name="android.intent.category.LAUNCHER" />
+            </intent-filter>
+        </activity>
+        <activity
+            android:name=".PedidosActivity"
+            android:exported="false"
+            android:label="Pedidos"
+            android:theme="@style/Theme.PizzeriaApp" />
+        <activity
+            android:name=".ClientesActivity"
+            android:exported="false"
+            android:label="Clientes"
+            android:theme="@style/Theme.PizzeriaApp" />
+        <activity
+            android:name=".RepartidoresActivity"
+            android:exported="false"
+            android:label="Repartidores"
+            android:theme="@style/Theme.PizzeriaApp" />
+        <activity
+            android:name=".ProductosActivity"
+            android:exported="false"
+            android:label="Productos"
+            android:theme="@style/Theme.PizzeriaApp" />
+        <activity
+            android:name=".PedidoDetalleActivity"
+            android:exported="true"
+            android:label="Detalle del pedido"
+            android:theme="@style/Theme.PizzeriaApp">
+            <intent-filter>
+                <action android:name="android.intent.action.VIEW" />
+                <category android:name="android.intent.category.DEFAULT" />
+                <category android:name="android.intent.category.BROWSABLE" />
+                <data android:scheme="pizzeria" android:host="pedido" />
+            </intent-filter>
+        </activity>
+        <service
+            android:name=".PedidoService"
+            android:exported="false"
+            android:foregroundServiceType="dataSync" />
+        <provider
+            android:name=".PedidoProvider"
+            android:authorities="com.duoc.pizzeriaapp.provider"
+            android:exported="true"
+            android:readPermission="com.duoc.pizzeriaapp.permission.LEER_PEDIDOS" />
+    </application>
+
+</manifest>
